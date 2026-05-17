@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MLT SEO — Stop Being Invisible on Google</title>
+  <meta name="description" content="Expert SEO services from the Philippines. Rank higher, drive more traffic, and grow your business with proven SEO strategies tailored for your brand.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --pink:       #FF2D6B;
+      --pink-dim:   rgba(255,45,107,0.12);
+      --pink-mid:   rgba(255,45,107,0.25);
+      --pink-glow:  rgba(255,45,107,0.08);
+      --bg:         #07070F;
+      --bg-1:       #0C0C18;
+      --bg-2:       #10101E;
+      --text:       #ffffff;
+      --muted:      rgba(255,255,255,0.45);
+      --dim:        rgba(255,255,255,0.2);
+      --border:     rgba(255,255,255,0.07);
+      --border-md:  rgba(255,255,255,0.12);
+      --green:      #22c55e;
+      --amber:      #f59e0b;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--text); scroll-behavior: smooth; }
+    body { overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+    a { text-decoration: none; color: inherit; }
+
+    /* ── Layout ── */
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 0 28px; }
+    .section { padding: 100px 0; }
+
+    /* ── Display type ── */
+    .display {
+      font-size: clamp(4rem, 10.5vw, 9rem);
+      font-weight: 900; line-height: 0.92; letter-spacing: -0.04em; text-transform: uppercase;
+    }
+    .title {
+      font-size: clamp(2.2rem, 5.5vw, 4.8rem);
+      font-weight: 900; line-height: 0.94; letter-spacing: -0.035em; text-transform: uppercase;
+    }
+    .label {
+      font-size: 0.68rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.12em; color: var(--pink);
+    }
+
+    /* ── Nav ── */
+    #nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100; height: 58px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(7,7,15,0.88); backdrop-filter: blur(16px) saturate(160%);
+      display: flex; align-items: center;
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; width: 100%; }
+    .nav-logo { display: flex; align-items: center; }
+    .logo-pill {
+      background: #fff; border-radius: 10px; padding: 5px 13px;
+      display: flex; align-items: center;
+    }
+    .logo-pill img { height: 28px; display: block; }
+    .nav-links { display: flex; align-items: center; gap: 26px; position: absolute; left: 50%; transform: translateX(-50%); }
+    .nav-link { font-size: 0.84rem; font-weight: 500; color: var(--muted); transition: color 0.15s; }
+    .nav-link:hover { color: var(--text); }
+    .nav-cta { display: flex; align-items: center; gap: 12px; }
+
+    /* ── Buttons ── */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      font-weight: 600; font-size: 0.875rem; border-radius: 9px;
+      cursor: pointer; white-space: nowrap; transition: all 0.15s; border: none;
+    }
+    .btn-pink {
+      background: var(--pink); color: #fff; padding: 10px 22px;
+      box-shadow: 0 0 0 1px rgba(255,45,107,0.5), 0 4px 18px rgba(255,45,107,0.28);
+    }
+    .btn-pink:hover { background: #e0195a; box-shadow: 0 0 0 1px rgba(255,45,107,0.7), 0 6px 24px rgba(255,45,107,0.4); transform: translateY(-1px); }
+    .btn-pink:active { transform: translateY(0); }
+    .btn-pink-lg { padding: 13px 30px; font-size: 0.95rem; border-radius: 10px; }
+    .btn-ghost {
+      background: rgba(255,255,255,0.06); color: var(--text);
+      padding: 10px 22px; border: 1px solid var(--border-md);
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.22); }
+    .btn-signin { font-size: 0.84rem; font-weight: 500; color: var(--muted); transition: color 0.15s; }
+    .btn-signin:hover { color: var(--text); }
+
+    /* ── Input ── */
+    .input {
+      background: rgba(255,255,255,0.05); border: 1px solid var(--border-md);
+      border-radius: 9px; padding: 12px 16px; color: var(--text);
+      font-size: 0.875rem; font-family: inherit; outline: none; width: 100%;
+    }
+    .input::placeholder { color: rgba(255,255,255,0.28); }
+    .input:focus { border-color: var(--pink); box-shadow: 0 0 0 3px var(--pink-dim); }
+
+    /* ── Pill badge ── */
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      border: 1px solid var(--border-md); border-radius: 999px;
+      padding: 5px 14px; font-size: 0.71rem; font-weight: 600;
+      color: var(--muted); letter-spacing: 0.05em; text-transform: uppercase;
+    }
+    .pill-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--pink); }
+
+    /* ── Hero ── */
+    #hero { min-height: 100vh; padding-top: 58px; display: flex; flex-direction: column; position: relative; overflow: hidden; }
+    .hero-glow {
+      position: absolute; top: -180px; left: 50%; transform: translateX(-50%);
+      width: 900px; height: 700px;
+      background: radial-gradient(ellipse at center, rgba(255,45,107,0.12) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .hero-content { padding: 68px 0 48px; position: relative; z-index: 1; text-align: center; }
+
+    /* ── Stats strip ── */
+    .stats-bar { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .stats-inner { display: flex; align-items: center; justify-content: space-around; padding: 22px 28px; flex-wrap: wrap; gap: 16px; }
+    .stat-num { font-size: 2rem; font-weight: 900; letter-spacing: -0.03em; line-height: 1; }
+    .stat-lbl { font-size: 0.71rem; color: var(--muted); font-weight: 500; margin-top: 4px; }
+
+    /* ── Cards ── */
+    .card { background: var(--bg-1); border: 1px solid var(--border); border-radius: 14px; }
+    .card-hover { transition: border-color 0.2s, transform 0.2s; }
+    .card-hover:hover { border-color: var(--border-md); transform: translateY(-3px); }
+    .card-pink { border-color: var(--pink-mid); background: linear-gradient(160deg, rgba(255,45,107,0.07) 0%, var(--bg-1) 60%); }
+    .glow { box-shadow: 0 0 80px rgba(255,45,107,0.07), 0 0 200px rgba(255,45,107,0.04); }
+
+    /* ── Icon box ── */
+    .icon-box {
+      width: 38px; height: 38px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--pink-dim); flex-shrink: 0;
+    }
+
+    /* ── Service icon ── */
+    .svc-icon {
+      width: 42px; height: 42px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; font-size: 1.1rem;
+    }
+
+    /* ── Big stat numbers ── */
+    .big-num {
+      font-size: clamp(3rem, 5.5vw, 4.8rem);
+      font-weight: 900; letter-spacing: -0.04em; line-height: 1;
+    }
+
+    /* ── Timeline ── */
+    .t-item { display: flex; gap: 18px; }
+    .t-bullet { display: flex; flex-direction: column; align-items: center; flex-shrink: 0; }
+    .t-circle {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: var(--pink); display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 0.72rem; flex-shrink: 0; color: #fff;
+    }
+    .t-line { width: 1px; flex: 1; background: var(--border); margin-top: 6px; min-height: 36px; }
+    .inline-tag {
+      display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px;
+      border-radius: 8px; font-size: 0.74rem; font-weight: 600;
+    }
+
+    /* ── Comparison table ── */
+    .comp-table { border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+    .comp-row { display: grid; grid-template-columns: 2.2fr 1fr 1fr; border-bottom: 1px solid var(--border); }
+    .comp-row:last-child { border-bottom: none; }
+    .comp-row > span { padding: 13px 22px; font-size: 0.83rem; display: flex; align-items: center; }
+    .comp-row > span:not(:first-child) { justify-content: center; border-left: 1px solid var(--border); }
+    .comp-head { background: rgba(255,255,255,0.02); }
+    .comp-head > span { font-size: 0.66rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
+    .comp-alt { background: rgba(255,255,255,0.01); }
+    .yes { color: var(--green); font-weight: 700; font-size: 1rem; }
+    .no  { color: var(--dim); }
+
+    /* ── Blog cards ── */
+    .blog-card { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: var(--bg-1); transition: border-color 0.2s; }
+    .blog-card:hover { border-color: var(--border-md); }
+    .blog-thumb { height: 156px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: center; }
+    .blog-tag { display: inline-block; font-size: 0.64rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; padding: 3px 8px; border-radius: 5px; }
+
+    /* ── Feat list ── */
+    .feat-item { display: flex; align-items: flex-start; gap: 12px; }
+    .feat-check { color: var(--pink); font-weight: 800; font-size: 1rem; flex-shrink: 0; margin-top: 1px; }
+
+    /* ── Divider ── */
+    .div-line { border-top: 1px solid var(--border); }
+
+    /* ── Scroll fade ── */
+    .sf { opacity: 0; transform: translateY(20px); transition: opacity 0.55s ease, transform 0.55s ease; }
+    .sf.in { opacity: 1; transform: translateY(0); }
+
+    /* ── Footer ── */
+    .ft-head { font-size: 0.66rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--dim); margin-bottom: 14px; }
+    .ft-link { font-size: 0.82rem; color: var(--muted); display: block; margin-bottom: 10px; transition: color 0.15s; }
+    .ft-link:hover { color: var(--text); }
+
+    /* ── Keyword card rows ── */
+    .kw-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 11px 14px; border-radius: 9px;
+    }
+    .kw-row.active { background: var(--pink-dim); border: 1px solid var(--pink-mid); }
+    .kw-row.inactive { background: rgba(255,255,255,0.03); border: 1px solid var(--border); }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .display { font-size: clamp(3.2rem, 16vw, 5rem); }
+      .title { font-size: clamp(2rem, 10vw, 3rem); }
+      .g2 { grid-template-columns: 1fr !important; }
+      .g3 { grid-template-columns: 1fr !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ════════════ NAV ════════════ -->
+  <nav id="nav">
+    <div class="wrap nav-inner">
+      <a href="#" class="nav-logo">
+        <div class="logo-pill">
+          <img src="brand-assets/mlt-seo-ghl.png" alt="MLT SEO">
+        </div>
+      </a>
+
+      <div class="nav-links">
+        <a href="#services" class="nav-link">Services</a>
+        <a href="#process" class="nav-link">Process</a>
+        <a href="#results" class="nav-link">Results</a>
+        <a href="#blog" class="nav-link">Insights</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </div>
+
+      <div class="nav-cta">
+        <a href="#contact" class="btn-signin">Get in touch</a>
+        <a href="#contact" class="btn btn-pink">Free SEO Audit →</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ════════════ HERO ════════════ -->
+  <section id="hero">
+    <div class="hero-glow"></div>
+    <div class="wrap hero-content">
+      <div style="margin-bottom:36px;">
+        <span class="pill"><span class="pill-dot"></span>SEO Specialist · Philippines</span>
+      </div>
+
+      <h1 class="display" style="margin-bottom:10px;">
+        STOP<br>
+        BEING<br>
+        <span style="position:relative; display:inline-block;">
+          INVISIBL<span style="color:var(--pink);">E.</span>
+          <span style="position:absolute; bottom:10px; left:0; right:0; height:12px; background:linear-gradient(90deg,rgba(255,45,107,0.35),rgba(255,45,107,0.1)); z-index:0; border-radius:3px;"></span>
+        </span>
+      </h1>
+
+      <p style="font-size:1.05rem; color:var(--muted); max-width:520px; margin:32px auto; line-height:1.78;">
+        Drive more traffic, rank higher on Google, and grow your business with proven SEO strategies built specifically for your brand — not a template.
+      </p>
+
+      <div style="display:flex; align-items:center; gap:10px; max-width:400px; margin:0 auto 36px;">
+        <input type="email" class="input" placeholder="Enter your website URL">
+        <a href="#contact" class="btn btn-pink btn-pink-lg" style="flex-shrink:0;">Audit My Site →</a>
+      </div>
+
+      <div style="display:flex; align-items:center; justify-content:center; gap:28px; flex-wrap:wrap;">
+        <span style="font-size:0.77rem; color:var(--dim); font-weight:500; display:flex; align-items:center; gap:6px;">
+          <svg width="12" height="12" fill="var(--pink)" viewBox="0 0 12 12"><path d="M6 0L7.35 4.15L11.7 4.45L8.55 7.15L9.55 11.4L6 9.1L2.45 11.4L3.45 7.15L0.3 4.45L4.65 4.15Z"/></svg>
+          100% free audit
+        </span>
+        <span style="font-size:0.77rem; color:var(--dim); font-weight:500; display:flex; align-items:center; gap:6px;">
+          <svg width="12" height="12" fill="var(--pink)" viewBox="0 0 12 12"><path d="M6 0L7.35 4.15L11.7 4.45L8.55 7.15L9.55 11.4L6 9.1L2.45 11.4L3.45 7.15L0.3 4.45L4.65 4.15Z"/></svg>
+          No commitment required
+        </span>
+        <span style="font-size:0.77rem; color:var(--dim); font-weight:500; display:flex; align-items:center; gap:6px;">
+          <svg width="12" height="12" fill="var(--pink)" viewBox="0 0 12 12"><path d="M6 0L7.35 4.15L11.7 4.45L8.55 7.15L9.55 11.4L6 9.1L2.45 11.4L3.45 7.15L0.3 4.45L4.65 4.15Z"/></svg>
+          Results in 3–6 months
+        </span>
+      </div>
+    </div>
+
+    <!-- Hero visual: keyword dashboard -->
+    <div class="wrap" style="padding-bottom:80px; position:relative; z-index:1;">
+      <div class="card glow sf" style="max-width:900px; margin:0 auto; overflow:hidden;">
+        <!-- Browser bar -->
+        <div style="display:flex; align-items:center; gap:7px; padding:10px 16px; border-bottom:1px solid var(--border); background:rgba(255,255,255,0.02);">
+          <div style="width:11px;height:11px;border-radius:50%;background:rgba(255,255,255,0.08);"></div>
+          <div style="width:11px;height:11px;border-radius:50%;background:rgba(255,255,255,0.08);"></div>
+          <div style="width:11px;height:11px;border-radius:50%;background:rgba(255,255,255,0.08);"></div>
+          <div style="flex:1; text-align:center; font-size:0.67rem; color:rgba(255,255,255,0.2); font-family:'Courier New',monospace;">SEO Performance Dashboard — MLT SEO Client Report</div>
+        </div>
+        <!-- Dashboard body -->
+        <div style="padding:22px; display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px;">
+          <!-- Traffic card -->
+          <div style="background:rgba(255,255,255,0.03); border:1px solid var(--border); border-radius:10px; padding:16px;">
+            <div style="font-size:0.65rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--muted); margin-bottom:10px;">Organic Traffic</div>
+            <div style="font-size:2rem; font-weight:900; letter-spacing:-0.03em; margin-bottom:4px;">+247%</div>
+            <div style="font-size:0.72rem; color:var(--green); font-weight:600; display:flex; align-items:center; gap:4px;">↑ vs. 6 months ago</div>
+          </div>
+          <!-- Rank card -->
+          <div style="background:var(--pink-dim); border:1px solid var(--pink-mid); border-radius:10px; padding:16px;">
+            <div style="font-size:0.65rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:rgba(255,45,107,0.7); margin-bottom:10px;">Avg. Position</div>
+            <div style="font-size:2rem; font-weight:900; letter-spacing:-0.03em; margin-bottom:4px;">#4.2</div>
+            <div style="font-size:0.72rem; color:var(--green); font-weight:600;">↑ was #31.8</div>
+          </div>
+          <!-- Keywords card -->
+          <div style="background:rgba(255,255,255,0.03); border:1px solid var(--border); border-radius:10px; padding:16px;">
+            <div style="font-size:0.65rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--muted); margin-bottom:10px;">Keywords Top 10</div>
+            <div style="font-size:2rem; font-weight:900; letter-spacing:-0.03em; margin-bottom:4px;">89</div>
+            <div style="font-size:0.72rem; color:var(--green); font-weight:600;">↑ from 6 keywords</div>
+          </div>
+        </div>
+        <!-- Keyword rows -->
+        <div style="padding:0 22px 22px; display:flex; flex-direction:column; gap:6px;">
+          <div style="font-size:0.65rem; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; color:var(--dim); margin-bottom:4px;">Top Ranking Keywords</div>
+          <div class="kw-row active">
+            <span style="font-size:0.8rem; font-weight:600;">"plumbing services Tampa FL"</span>
+            <div style="display:flex; align-items:center; gap:16px; font-size:0.72rem;">
+              <span style="color:var(--muted);">2.4K/mo</span>
+              <span style="background:var(--green); color:#000; font-weight:800; padding:2px 8px; border-radius:4px; font-size:0.65rem;">#1</span>
+            </div>
+          </div>
+          <div class="kw-row inactive">
+            <span style="font-size:0.8rem; font-weight:600;">"emergency plumber near me"</span>
+            <div style="display:flex; align-items:center; gap:16px; font-size:0.72rem;">
+              <span style="color:var(--muted);">8.1K/mo</span>
+              <span style="background:rgba(34,197,94,0.15); color:var(--green); font-weight:800; padding:2px 8px; border-radius:4px; font-size:0.65rem;">#3</span>
+            </div>
+          </div>
+          <div class="kw-row inactive">
+            <span style="font-size:0.8rem; font-weight:600;">"local plumbing company"</span>
+            <div style="display:flex; align-items:center; gap:16px; font-size:0.72rem;">
+              <span style="color:var(--muted);">3.6K/mo</span>
+              <span style="background:rgba(34,197,94,0.15); color:var(--green); font-weight:800; padding:2px 8px; border-radius:4px; font-size:0.65rem;">#5</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════ STATS ════════════ -->
+  <div class="stats-bar">
+    <div class="wrap stats-inner">
+      <div style="text-align:center;"><div class="stat-num">50+</div><div class="stat-lbl">Clients ranked</div></div>
+      <div style="width:1px;height:32px;background:var(--border);"></div>
+      <div style="text-align:center;"><div class="stat-num">500+</div><div class="stat-lbl">Keywords on page 1</div></div>
+      <div style="width:1px;height:32px;background:var(--border);"></div>
+      <div style="text-align:center;"><div class="stat-num">3+</div><div class="stat-lbl">Years experience</div></div>
+      <div style="width:1px;height:32px;background:var(--border);"></div>
+      <div style="text-align:center;"><div class="stat-num">95%</div><div class="stat-lbl">Client retention</div></div>
+      <div style="width:1px;height:32px;background:var(--border);"></div>
+      <div style="text-align:center;"><div class="stat-num">100%</div><div class="stat-lbl">White-hat only</div></div>
+    </div>
+  </div>
+
+  <!-- ════════════ WHERE YOUR TRAFFIC BECOMES REVENUE ════════════ -->
+  <section class="section" id="services" style="border-top:1px solid var(--border);">
+    <div class="wrap">
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center;" class="g2">
+        <!-- Copy -->
+        <div class="sf">
+          <div class="label" style="margin-bottom:18px;">SEO That Moves the Needle</div>
+          <h2 class="title" style="margin-bottom:26px;">
+            WHERE YOUR<br>TRAFFIC<br>
+            <span style="color:var(--pink);">BECOMES<br>REVENUE.</span>
+          </h2>
+          <p style="color:var(--muted); line-height:1.82; margin-bottom:36px; font-size:0.92rem;">
+            At MLT SEO, we don't guess. We build data-backed strategies that target the exact keywords your customers are searching — then execute them with precision until you rank and convert.
+          </p>
+          <div style="display:flex; flex-direction:column; gap:20px;">
+            <div class="feat-item">
+              <div class="icon-box">
+                <svg width="16" height="16" fill="none" viewBox="0 0 16 16"><circle cx="7" cy="7" r="5" stroke="#FF2D6B" stroke-width="1.6"/><path d="M11 11L15 15" stroke="#FF2D6B" stroke-width="1.6" stroke-linecap="round"/><path d="M5 7H9M7 5V9" stroke="#FF2D6B" stroke-width="1.6" stroke-linecap="round"/></svg>
+              </div>
+              <div>
+                <div style="font-weight:700; font-size:0.9rem; margin-bottom:5px;">Deep keyword research & mapping</div>
+                <div style="font-size:0.8rem; color:var(--muted); line-height:1.65;">High-value keywords mapped by intent, volume, and competition. Every page targets something real.</div>
+              </div>
+            </div>
+            <div class="feat-item">
+              <div class="icon-box">
+                <svg width="16" height="16" fill="none" viewBox="0 0 16 16"><rect x="2" y="2" width="12" height="12" rx="2.5" stroke="#FF2D6B" stroke-width="1.6"/><path d="M5 8H11M5 5.5H8M5 10.5H9" stroke="#FF2D6B" stroke-width="1.6" stroke-linecap="round"/></svg>
+              </div>
+              <div>
+                <div style="font-weight:700; font-size:0.9rem; margin-bottom:5px;">Full on-page optimization</div>
+                <div style="font-size:0.8rem; color:var(--muted); line-height:1.65;">Titles, H1s, meta descriptions, content structure, internal linking — every on-page signal dialed in.</div>
+              </div>
+            </div>
+            <div class="feat-item">
+              <div class="icon-box">
+                <svg width="16" height="16" fill="none" viewBox="0 0 16 16"><path d="M2 11L5.5 7.5L9 10.5L14 4" stroke="#FF2D6B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div>
+                <div style="font-weight:700; font-size:0.9rem; margin-bottom:5px;">Transparent monthly reporting</div>
+                <div style="font-size:0.8rem; color:var(--muted); line-height:1.65;">Real rankings, real traffic, real ROI. You always know exactly what's happening and why.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Visual: site audit card -->
+        <div class="card sf" style="padding:22px;">
+          <div style="font-size:0.64rem; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; color:var(--dim); margin-bottom:14px;">Technical SEO Audit · Live Results</div>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; padding:11px 14px; background:rgba(34,197,94,0.07); border:1px solid rgba(34,197,94,0.18); border-radius:9px;">
+              <div style="display:flex; align-items:center; gap:10px;">
+                <span style="color:var(--green); font-size:1rem;">✓</span>
+                <span style="font-size:0.8rem; font-weight:600;">Core Web Vitals</span>
+              </div>
+              <span style="font-size:0.72rem; color:var(--green); font-weight:700;">Passing</span>
+            </div>
+            <div style="display:flex; align-items:center; justify-content:space-between; padding:11px 14px; background:rgba(255,45,107,0.07); border:1px solid var(--pink-mid); border-radius:9px;">
+              <div style="display:flex; align-items:center; gap:10px;">
+                <span style="color:var(--pink); font-size:1rem;">!</span>
+                <span style="font-size:0.8rem; font-weight:600;">Missing H1 tags</span>
+              </div>
+              <span style="font-size:0.72rem; color:var(--pink); font-weight:700;">14 pages</span>
+            </div>
+            <div style="display:flex; align-items:center; justify-content:space-between; padding:11px 14px; background:rgba(255,45,107,0.07); border:1px solid var(--pink-mid); border-radius:9px;">
+              <div style="display:flex; align-items:center; gap:10px;">
+                <span style="color:var(--pink); font-size:1rem;">!</span>
+                <span style="font-size:0.8rem; font-weight:600;">Duplicate meta descriptions</span>
+              </div>
+              <span style="font-size:0.72rem; color:var(--pink); font-weight:700;">8 pages</span>
+            </div>
+            <div style="display:flex; align-items:center; justify-content:space-between; padding:11px 14px; background:rgba(245,158,11,0.07); border:1px solid rgba(245,158,11,0.2); border-radius:9px;">
+              <div style="display:flex; align-items:center; gap:10px;">
+                <span style="color:var(--amber); font-size:1rem;">↑</span>
+                <span style="font-size:0.8rem; font-weight:600;">Internal link opportunities</span>
+              </div>
+              <span style="font-size:0.72rem; color:var(--amber); font-weight:700;">23 found</span>
+            </div>
+            <div style="display:flex; align-items:center; justify-content:space-between; padding:11px 14px; background:rgba(34,197,94,0.07); border:1px solid rgba(34,197,94,0.18); border-radius:9px;">
+              <div style="display:flex; align-items:center; gap:10px;">
+                <span style="color:var(--green); font-size:1rem;">✓</span>
+                <span style="font-size:0.8rem; font-weight:600;">Mobile responsiveness</span>
+              </div>
+              <span style="font-size:0.72rem; color:var(--green); font-weight:700;">Passing</span>
+            </div>
+          </div>
+          <div style="margin-top:14px; padding:11px 14px; background:var(--pink-dim); border:1px solid var(--pink-mid); border-radius:9px; display:flex; align-items:center; gap:10px;">
+            <span style="font-size:1rem;">📋</span>
+            <span style="font-size:0.75rem; color:rgba(255,255,255,0.75);">Full audit reveals <strong>47 issues</strong> — prioritized fix list delivered in 48h</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════ EVERY RANKING SIGNAL COVERED ════════════ -->
+  <section class="section" style="border-top:1px solid var(--border); background:rgba(255,255,255,0.01);">
+    <div class="wrap">
+      <div style="text-align:center; max-width:580px; margin:0 auto 64px;" class="sf">
+        <div class="label" style="margin-bottom:16px;">Core SEO Services</div>
+        <h2 class="title">EVERY<br>RANKING<br>SIGNAL COVERED</h2>
+        <p style="color:var(--muted); margin-top:20px; font-size:0.92rem; line-height:1.75;">
+          From technical foundations to content and authority — a full-stack SEO approach that covers every factor Google actually cares about.
+        </p>
+      </div>
+
+      <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:14px;" class="g3">
+        <div class="card card-hover sf" style="padding:24px;">
+          <div style="display:flex; align-items:center; gap:12px; margin-bottom:14px;">
+            <div class="svc-icon" style="background:var(--pink-dim);">🔍</div>
+            <span style="font-weight:700; font-size:0.92rem;">Keyword Research</span>
+          </div>
+          <p style="font-size:0.8rem; color:var(--muted); line-height:1.7;">Identify exactly what your target customers search for. We build keyword maps by intent — informational, commercial, transactional — to capture traffic at every stage.</p>
+        </div>
+
+        <div class="card card-hover sf" style="padding:24px;">
+          <div style="display:flex; align-items:center; gap:12px; margin-bottom:14px;">
+            <div class="svc-icon" style="background:var(--pink-dim);">📄</div>
+            <span style="font-weight:700; font-size:0.92rem;">On-Page SEO</span>
+          </div>
+          <p style="font-size:0.8rem; color:var(--muted); line-height:1.7;">Title tags, H1s, meta descriptions, content depth, structured data, and internal linking — every on-page ranking factor optimized to match search intent precisely.</p>
+        </div>
+
+        <div class="card card-hover sf" style="padding:24px;">
+          <div style="display:flex; align-items:center; gap:12px; margin-bottom:14px;">
+            <div class="svc-icon" style="background:var(--pink-dim);">⚙️</div>
+            <span style="font-weight:700; font-size:0.92rem;">Technical SEO</span>
+          </div>
+          <p style="font-size:0.8rem; color:var(--muted); line-height:1.7;">Site speed, Core Web Vitals, crawlability, indexation, mobile-friendliness, and schema markup. If Google can't read your site, it won't rank it — we fix that.</p>
+        </div>
+
+        <div class="card card-hover sf" style="padding:24px;">
+          <div style="display:flex; align-items:center; gap:12px; margin-bottom:14px;">
+            <div class="svc-icon" style="background:var(--pink-dim);">🔗</div>
+            <span style="font-weight:700; font-size:0.92rem;">Link Building</span>
+          </div>
+          <p style="font-size:0.8rem; color:var(--muted); line-height:1.7;">Earn high-authority backlinks through ethical outreach, guest posting, and digital PR. We build domain authority that compounds over time — no spam, no shortcuts.</p>
+        </div>
+
+        <div class="card card-hover sf" style="padding:24px;">
+          <div style="display:flex; align-items:center; gap:12px; margin-bottom:14px;">
+            <div class="svc-icon" style="background:var(--pink-dim);">📍</div>
+            <span style="font-weight:700; font-size:0.92rem;">Local SEO</span>
+          </div>
+          <p style="font-size:0.8rem; color:var(--muted); line-height:1.7;">Dominate local pack results and Google Maps. GMB optimization, local citations, NAP consistency, and geo-targeted content — built for service-area businesses.</p>
+        </div>
+
+        <div class="card card-hover sf" style="padding:24px; border-color:var(--pink-mid); background:var(--pink-dim);">
+          <div style="display:flex; align-items:center; gap:12px; margin-bottom:14px;">
+            <div class="svc-icon" style="background:rgba(255,45,107,0.2);">🌐</div>
+            <span style="font-weight:700; font-size:0.92rem;">SEO + Web Design</span>
+          </div>
+          <p style="font-size:0.8rem; color:var(--muted); line-height:1.7;">A site that looks great AND ranks. SEO-first web design built on WordPress — fast, mobile-optimized, and structured for search from day one.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════ THE PROCESS ════════════ -->
+  <section class="section" id="process" style="border-top:1px solid var(--border);">
+    <div class="wrap">
+      <div style="text-align:center; margin-bottom:64px;" class="sf">
+        <div class="label" style="margin-bottom:16px;">How It Works</div>
+        <h2 class="title">SEO THAT<br>WORKS WHILE<br><span style="color:var(--pink);">YOU SLEEP.</span></h2>
+      </div>
+      <div style="max-width:640px; margin:0 auto; display:flex; flex-direction:column;" class="sf">
+
+        <div class="t-item" style="padding-bottom:32px;">
+          <div class="t-bullet"><div class="t-circle">01</div><div class="t-line"></div></div>
+          <div style="padding-top:4px; padding-left:4px;">
+            <div style="font-weight:700; margin-bottom:7px; font-size:0.92rem;">Free Technical Audit</div>
+            <div style="color:var(--muted); font-size:0.83rem; line-height:1.78; margin-bottom:12px;">We crawl your entire site with Screaming Frog, run Semrush audits, analyze your backlink profile, and benchmark you against top competitors — all before you spend a dollar.</div>
+            <span class="inline-tag" style="background:rgba(255,255,255,0.05); border:1px solid var(--border-md); color:var(--muted);">🔍 Delivered in 48h</span>
+          </div>
+        </div>
+
+        <div class="t-item" style="padding-bottom:32px;">
+          <div class="t-bullet"><div class="t-circle">02</div><div class="t-line"></div></div>
+          <div style="padding-top:4px; padding-left:4px;">
+            <div style="font-weight:700; margin-bottom:7px; font-size:0.92rem;">Custom SEO Roadmap</div>
+            <div style="color:var(--muted); font-size:0.83rem; line-height:1.78; margin-bottom:12px;">A prioritized, 90-day action plan built around your specific goals, industry, and competitors. No templates. Keyword targets, content calendar, technical fixes, and link-building targets — all mapped.</div>
+            <span class="inline-tag" style="background:var(--pink-dim); border:1px solid var(--pink-mid); color:var(--pink);">⚡ Strategy before execution</span>
+          </div>
+        </div>
+
+        <div class="t-item" style="padding-bottom:32px;">
+          <div class="t-bullet"><div class="t-circle">03</div><div class="t-line"></div></div>
+          <div style="padding-top:4px; padding-left:4px;">
+            <div style="font-weight:700; margin-bottom:7px; font-size:0.92rem;">Execute & Optimize</div>
+            <div style="color:var(--muted); font-size:0.83rem; line-height:1.78; margin-bottom:12px;">On-page fixes go live, content is published, backlinks are built — continuously refined as data comes in. We adjust targeting, update content, and iterate every month based on what the rankings tell us.</div>
+            <span class="inline-tag" style="background:rgba(34,197,94,0.07); border:1px solid rgba(34,197,94,0.2); color:var(--green);">✅ Ongoing, not one-time</span>
+          </div>
+        </div>
+
+        <div class="t-item">
+          <div class="t-bullet"><div class="t-circle">04</div></div>
+          <div style="padding-top:4px; padding-left:4px;">
+            <div style="font-weight:700; margin-bottom:7px; font-size:0.92rem;">Report & Scale</div>
+            <div style="color:var(--muted); font-size:0.83rem; line-height:1.78; margin-bottom:12px;">Monthly reports with keyword positions, organic traffic, and conversion data written in plain English. When rankings improve, we double down on what's working and find the next growth opportunity.</div>
+            <span class="inline-tag" style="background:var(--pink-dim); border:1px solid var(--pink-mid); color:var(--pink);">📈 Transparent, always</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════ RESULTS ARE THE PROOF ════════════ -->
+  <section class="section" id="results" style="border-top:1px solid var(--border); background:rgba(255,255,255,0.01);">
+    <div class="wrap">
+      <div style="text-align:center; margin-bottom:56px;" class="sf">
+        <h2 class="title">THE RESULTS<br>ARE THE PROOF.</h2>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--border); border:1px solid var(--border); border-radius:14px; overflow:hidden;" class="sf g3">
+        <div style="background:var(--bg); padding:52px 32px; text-align:center;">
+          <div class="big-num">50+</div>
+          <div style="font-size:0.78rem; color:var(--muted); margin-top:10px; font-weight:500;">Clients ranked on Google</div>
+        </div>
+        <div style="background:var(--bg); padding:52px 32px; text-align:center;">
+          <div class="big-num">500+</div>
+          <div style="font-size:0.78rem; color:var(--muted); margin-top:10px; font-weight:500;">Keywords on page one</div>
+        </div>
+        <div style="background:var(--bg); padding:52px 32px; text-align:center;">
+          <div class="big-num">247%</div>
+          <div style="font-size:0.78rem; color:var(--muted); margin-top:10px; font-weight:500;">Avg. traffic increase</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════ WHY PHILIPPINES ════════════ -->
+  <section class="section" style="border-top:1px solid var(--border);">
+    <div class="wrap">
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center;" class="g2">
+
+        <div class="sf">
+          <div class="label" style="margin-bottom:18px;">The Advantage</div>
+          <h2 class="title" style="margin-bottom:26px;">
+            WORLD-CLASS<br>SEO.<br>
+            <span style="color:var(--pink);">PHILIPPINES<br>RATES.</span>
+          </h2>
+          <p style="color:var(--muted); line-height:1.82; font-size:0.92rem;">
+            Working with an SEO specialist in the Philippines gives you access to senior-level expertise at a fraction of US or UK agency prices — without compromising on quality, communication, or results.
+          </p>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:12px;" class="sf">
+          <div class="card" style="padding:20px 22px;">
+            <div style="display:flex; align-items:center; gap:12px;">
+              <div style="width:36px; height:36px; border-radius:9px; background:var(--pink-dim); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                <svg width="16" height="16" fill="none" viewBox="0 0 16 16"><path d="M2 8L6 12L14 4" stroke="#FF2D6B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div>
+                <div style="font-weight:700; font-size:0.88rem; margin-bottom:3px;">Affordable vs. US agency rates</div>
+                <div style="font-size:0.78rem; color:var(--muted);">Premium SEO at competitive, transparent pricing — no hidden fees.</div>
+              </div>
+            </div>
+          </div>
+          <div class="card" style="padding:20px 22px;">
+            <div style="display:flex; align-items:center; gap:12px;">
+              <div style="width:36px; height:36px; border-radius:9px; background:var(--pink-dim); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                <svg width="16" height="16" fill="none" viewBox="0 0 16 16"><path d="M2 8L6 12L14 4" stroke="#FF2D6B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div>
+                <div style="font-weight:700; font-size:0.88rem; margin-bottom:3px;">Semrush, Ahrefs &amp; Screaming Frog certified</div>
+                <div style="font-size:0.78rem; color:var(--muted);">Deep expertise in the exact tools that uncover real ranking opportunities.</div>
+              </div>
+            </div>
+          </div>
+          <div class="card" style="padding:20px 22px;">
+            <div style="display:flex; align-items:center; gap:12px;">
+              <div style="width:36px; height:36px; border-radius:9px; background:var(--pink-dim); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                <svg width="16" height="16" fill="none" viewBox="0 0 16 16"><path d="M2 8L6 12L14 4" stroke="#FF2D6B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div>
+                <div style="font-weight:700; font-size:0.88rem; margin-bottom:3px;">You work directly with the specialist</div>
+                <div style="font-size:0.78rem; color:var(--muted);">No account managers. No handoffs. Direct communication, full accountability.</div>
+              </div>
+            </div>
+          </div>
+          <div class="card" style="padding:20px 22px;">
+            <div style="display:flex; align-items:center; gap:12px;">
+              <div style="width:36px; height:36px; border-radius:9px; background:var(--pink-dim); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                <svg width="16" height="16" fill="none" viewBox="0 0 16 16"><path d="M2 8L6 12L14 4" stroke="#FF2D6B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div>
+                <div style="font-weight:700; font-size:0.88rem; margin-bottom:3px;">US clients, international market experience</div>
+                <div style="font-size:0.78rem; color:var(--muted);">Strategies calibrated for English-language markets and competitive US niches.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════ BLOG ════════════ -->
+  <section class="section" id="blog" style="border-top:1px solid var(--border); background:rgba(255,255,255,0.01);">
+    <div class="wrap">
+      <div style="display:flex; align-items:flex-end; justify-content:space-between; margin-bottom:52px;" class="sf">
+        <h2 class="title">LATEST<br>INSIGHTS.</h2>
+        <a href="#" class="btn btn-ghost">View all →</a>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:14px;" class="sf g3">
+
+        <div class="blog-card">
+          <div class="blog-thumb" style="background:linear-gradient(135deg,rgba(255,45,107,0.14) 0%,rgba(255,45,107,0.03) 100%);">
+            <div style="width:56px;height:56px;border-radius:16px;background:var(--pink-dim);border:1px solid var(--pink-mid);display:flex;align-items:center;justify-content:center;">
+              <svg width="26" height="26" fill="none" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" stroke="#FF2D6B" stroke-width="2"/><path d="M16.5 16.5L21 21" stroke="#FF2D6B" stroke-width="2" stroke-linecap="round"/></svg>
+            </div>
+          </div>
+          <div style="padding:22px;">
+            <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
+              <span class="blog-tag" style="background:var(--pink-dim); color:var(--pink);">SEO Strategy</span>
+              <span style="font-size:0.67rem; color:var(--dim);">May 10, 2025</span>
+            </div>
+            <h3 style="font-size:0.95rem; font-weight:700; line-height:1.45; margin-bottom:10px;">How to Find Untapped Keywords Your Competitors Are Missing</h3>
+            <p style="font-size:0.78rem; color:var(--muted); line-height:1.65;">A step-by-step framework for discovering low-competition, high-intent keywords that can drive significant organic traffic quickly.</p>
+          </div>
+        </div>
+
+        <div class="blog-card">
+          <div class="blog-thumb" style="background:linear-gradient(135deg,rgba(34,197,94,0.1) 0%,rgba(0,0,0,0) 100%);">
+            <div style="width:56px;height:56px;border-radius:16px;background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.25);display:flex;align-items:center;justify-content:center;">
+              <svg width="26" height="26" fill="none" viewBox="0 0 24 24"><polyline points="3,17 9,11 13,15 21,7" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="15,7 21,7 21,13" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+          </div>
+          <div style="padding:22px;">
+            <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
+              <span class="blog-tag" style="background:rgba(34,197,94,0.1); color:var(--green);">Case Study</span>
+              <span style="font-size:0.67rem; color:var(--dim);">May 3, 2025</span>
+            </div>
+            <h3 style="font-size:0.95rem; font-weight:700; line-height:1.45; margin-bottom:10px;">From Page 4 to Position #2: A Local SEO Turnaround in 4 Months</h3>
+            <p style="font-size:0.78rem; color:var(--muted); line-height:1.65;">How a service-area business in Florida went from invisible to dominating local search — with exact actions taken each month.</p>
+          </div>
+        </div>
+
+        <div class="blog-card">
+          <div class="blog-thumb" style="background:linear-gradient(135deg,rgba(245,158,11,0.1) 0%,rgba(0,0,0,0) 100%);">
+            <div style="width:56px;height:56px;border-radius:16px;background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.25);display:flex;align-items:center;justify-content:center;">
+              <svg width="26" height="26" fill="none" viewBox="0 0 24 24"><path d="M13 2L3 14H12L11 22L21 10H12L13 2Z" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+          </div>
+          <div style="padding:22px;">
+            <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
+              <span class="blog-tag" style="background:rgba(245,158,11,0.1); color:var(--amber);">Technical SEO</span>
+              <span style="font-size:0.67rem; color:var(--dim);">Apr 25, 2025</span>
+            </div>
+            <h3 style="font-size:0.95rem; font-weight:700; line-height:1.45; margin-bottom:10px;">The Core Web Vitals Checklist That Actually Moves Rankings</h3>
+            <p style="font-size:0.78rem; color:var(--muted); line-height:1.65;">LCP, FID, CLS — what each metric means, what scores to target, and the exact fixes that improved rankings for our clients.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════ CTA ════════════ -->
+  <section class="section" id="contact" style="border-top:1px solid var(--border);">
+    <div class="wrap">
+      <div style="max-width:700px; margin:0 auto; text-align:center; background:var(--bg-1); border:1px solid var(--pink-mid); border-radius:20px; padding:72px 48px; position:relative; overflow:hidden; box-shadow:0 0 0 1px rgba(255,45,107,0.08), 0 0 80px rgba(255,45,107,0.1), 0 0 200px rgba(255,45,107,0.05);" class="sf">
+        <div style="position:absolute;inset:0;background:radial-gradient(ellipse 70% 50% at 50% 0%,rgba(255,45,107,0.12) 0%,transparent 60%);pointer-events:none;"></div>
+        <div style="position:relative;z-index:1;">
+          <div class="label" style="margin-bottom:20px;">Let's grow together</div>
+          <h2 class="title" style="margin-bottom:16px;">
+            READY TO<br>DOMINATE<br>
+            <span style="color:var(--pink);">GOOGLE?</span>
+          </h2>
+          <p style="color:var(--muted); max-width:400px; margin:24px auto 36px; font-size:0.9rem; line-height:1.78;">
+            Get a free, no-obligation SEO audit of your website and a custom roadmap to take your rankings from where they are to where they need to be.
+          </p>
+          <div style="display:flex; align-items:center; gap:10px; max-width:380px; margin:0 auto 20px;">
+            <input type="email" class="input" placeholder="Your email address">
+            <a href="mailto:tiongsonmarcylen@gmail.com" class="btn btn-pink btn-pink-lg" style="flex-shrink:0;">Get Audit →</a>
+          </div>
+          <div style="display:flex; align-items:center; justify-content:center; gap:6px; font-size:0.75rem; color:var(--dim);">
+            <svg width="12" height="12" fill="none" viewBox="0 0 12 12"><path d="M6 1L7.03 3.76L10 4L8 5.8L8.6 8.7L6 7.3L3.4 8.7L4 5.8L2 4L4.97 3.76Z" fill="#FF2D6B"/></svg>
+            tiongsonmarcylen@gmail.com · Daraga, Albay, Philippines
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════ FOOTER ════════════ -->
+  <footer style="border-top:1px solid var(--border); padding:52px 0 30px;">
+    <div class="wrap">
+      <div style="display:grid; grid-template-columns:1.6fr 1fr 1fr 1fr; gap:48px; margin-bottom:48px; align-items:start;">
+        <div>
+          <div class="logo-pill" style="display:inline-flex; margin-bottom:18px;">
+            <img src="brand-assets/mlt-seo-ghl.png" alt="MLT SEO" style="height:28px; display:block;">
+          </div>
+          <p style="font-size:0.8rem; color:var(--muted); max-width:230px; line-height:1.75; margin-top:4px;">Your preferred SEO specialist in the Philippines. Helping businesses rank higher and grow sustainably online.</p>
+        </div>
+        <div>
+          <div class="ft-head">Services</div>
+          <a href="#services" class="ft-link">Keyword Research</a>
+          <a href="#services" class="ft-link">On-Page SEO</a>
+          <a href="#services" class="ft-link">Technical SEO</a>
+          <a href="#services" class="ft-link">Link Building</a>
+          <a href="#services" class="ft-link">Local SEO</a>
+        </div>
+        <div>
+          <div class="ft-head">Company</div>
+          <a href="#" class="ft-link">About</a>
+          <a href="#blog" class="ft-link">Blog</a>
+          <a href="#process" class="ft-link">Process</a>
+          <a href="#results" class="ft-link">Results</a>
+          <a href="#contact" class="ft-link">Contact</a>
+        </div>
+        <div>
+          <div class="ft-head">Connect</div>
+          <a href="mailto:tiongsonmarcylen@gmail.com" class="ft-link">Email Us</a>
+          <a href="#" class="ft-link">Twitter / X</a>
+          <a href="#" class="ft-link">LinkedIn</a>
+          <a href="#" class="ft-link">Facebook</a>
+          <a href="#" class="ft-link">Instagram</a>
+        </div>
+      </div>
+      <div style="border-top:1px solid var(--border); padding-top:22px; display:flex; align-items:center; justify-content:space-between;">
+        <p style="font-size:0.72rem; color:var(--dim);">© 2025 MLT SEO. All rights reserved. Daraga, Albay, Philippines 4501.</p>
+        <p style="font-size:0.72rem; color:var(--dim);">Your website from invisible to unmissable.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const io = new IntersectionObserver(e => {
+      e.forEach(el => { if (el.isIntersecting) { el.target.classList.add('in'); io.unobserve(el.target); } });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.sf').forEach(el => io.observe(el));
+  </script>
+
+</body>
+</html>
